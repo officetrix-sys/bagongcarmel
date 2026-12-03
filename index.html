@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BAGONG CARMEL • Carmel Village Phase 2 HOA Board Candidates</title>
   <!-- Google Font: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,9 +34,19 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #0F172A;
       background-color: #F7F9FC;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    /* Presentation Mode Styles */
+    /* Hide scrollbars on horizontal mobile tab strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Presentation Mode Styles (uses dvh for mobile browser address bars) */
     body.presentation-active {
       overflow: hidden;
       background-color: #08245B;
@@ -44,13 +54,14 @@
 
     body.presentation-active .slide-section {
       display: none !important;
-      min-height: calc(100vh - 132px);
-      max-height: calc(100vh - 132px);
+      min-height: calc(100dvh - 128px);
+      max-height: calc(100dvh - 128px);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       margin: 0 auto;
-      padding-top: 2rem !important;
-      padding-bottom: 5rem !important;
-      animation: fadeSlideIn 0.35s ease-out;
+      padding-top: 1.5rem !important;
+      padding-bottom: 5.5rem !important;
+      animation: fadeSlideIn 0.3s ease-out;
     }
 
     body.presentation-active .slide-section.active-slide {
@@ -62,32 +73,34 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Subtle custom scrollbar for modals & presentation mode */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+    /* Subtle custom scrollbar for desktop */
+    @media (min-width: 768px) {
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #F1F5F9;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #CBD5E1;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94A3B8;
+      }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-brandGold selection:text-brandNavy">
+<body class="antialiased overflow-x-hidden selection:bg-brandGold selection:text-brandNavy">
 
   <!-- Sticky Navigation Bar -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Brand Logo (Compact Header Version) -->
-        <a href="#home" class="flex items-center gap-3 focus:outline-none group" aria-label="Bagong Carmel Home">
-          <img src="logo.jpeg" alt="Bagong Carmel Logo" class="h-12 w-auto object-contain" />
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2 focus:outline-none shrink-0" aria-label="Bagong Carmel Home">
+          <img src="logo.jpeg" alt="Bagong Carmel Logo" class="h-9 sm:h-12 w-auto object-contain" />
         </a>
 
         <!-- Desktop Nav Links -->
@@ -101,17 +114,21 @@
         </nav>
 
         <!-- Presentation Mode Toggle & Mobile Menu Button -->
-        <div class="flex items-center gap-3">
-          <button id="togglePresentationBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandNavy text-white text-sm font-bold hover:bg-brandRed transition-all shadow-sm cursor-pointer">
-            <svg class="w-4 h-4 text-brandGold" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button id="togglePresentationBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 min-h-[40px] rounded-xl bg-brandNavy text-white text-xs sm:text-sm font-bold hover:bg-brandRed transition-all shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 text-brandGold shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
             </svg>
-            <span id="presBtnLabel">Presentation Mode</span>
+            <span id="presBtnLabelDesktop" class="hidden sm:inline">Presentation Mode</span>
+            <span id="presBtnLabelMobile" class="sm:hidden">Slides</span>
           </button>
 
-          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-brandNavy hover:bg-slate-100" aria-label="Toggle Menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-xl border border-slate-200 text-brandNavy hover:bg-slate-100" aria-label="Toggle Menu" aria-expanded="false">
+            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
@@ -119,13 +136,13 @@
 
       <!-- Mobile Dropdown Menu -->
       <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100">
-        <div class="flex flex-col gap-1 text-base font-bold text-slate-800">
-          <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Home</a>
-          <a href="#candidates" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Candidates</a>
-          <a href="#hoa-vision" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100">HOA &amp; Vision</a>
-          <a href="#priorities" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Priorities</a>
-          <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Projects</a>
-          <a href="#committees" class="mobile-nav-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Committees</a>
+        <div class="grid grid-cols-2 gap-2 text-sm font-bold text-slate-800">
+          <a href="#home" class="mobile-nav-link px-3 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-center">Home</a>
+          <a href="#candidates" class="mobile-nav-link px-3 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-center">Candidates</a>
+          <a href="#hoa-vision" class="mobile-nav-link px-3 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-center">HOA &amp; Vision</a>
+          <a href="#priorities" class="mobile-nav-link px-3 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-center">Priorities</a>
+          <a href="#projects" class="mobile-nav-link px-3 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-center">Projects</a>
+          <a href="#committees" class="mobile-nav-link px-3 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-center">Committees</a>
         </div>
       </div>
     </div>
@@ -137,18 +154,17 @@
     <!-- ===================================================================== -->
     <!-- SECTION 1: HERO SECTION                                               -->
     <!-- ===================================================================== -->
-    <section id="home" data-slide-title="Bagong Carmel • Home" class="slide-section relative overflow-hidden bg-brandNavy text-white py-16 sm:py-24">
-      <!-- Subtle decorative background accents -->
-      <div class="absolute top-0 right-0 w-96 h-96 bg-brandGold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
-      <div class="absolute bottom-0 left-0 w-80 h-80 bg-brandRed/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
+    <section id="home" data-slide-title="Bagong Carmel • Home" class="slide-section relative overflow-hidden bg-brandNavy text-white py-10 sm:py-20 lg:py-24">
+      <div class="absolute top-0 right-0 w-72 sm:w-96 h-72 sm:h-96 bg-brandGold/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 w-64 sm:w-80 h-64 sm:h-80 bg-brandRed/15 rounded-full blur-3xl translate-y-1/2 -translate-x-1/3 pointer-events-none"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <!-- Left Copy -->
-          <div class="lg:col-span-7 space-y-6">
-            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-brandGold text-xs sm:text-sm font-extrabold tracking-wider uppercase">
-              <span class="w-2.5 h-2.5 rounded-full bg-brandGold"></span>
-              Carmel Village Phase 2 Homeowners' Association • HOA Board Election
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/10 border border-white/20 text-brandGold text-[11px] sm:text-sm font-extrabold tracking-wider uppercase leading-snug">
+              <span class="w-2 h-2 rounded-full bg-brandGold shrink-0"></span>
+              <span>Carmel Village Phase 2 HOA Board Election</span>
             </div>
 
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
@@ -156,33 +172,33 @@
             </h1>
 
             <div class="space-y-1">
-              <p class="text-2xl sm:text-3xl font-extrabold text-white">
+              <p class="text-xl sm:text-3xl font-extrabold text-white leading-snug">
                 Honest Leadership. Meaningful Action.
               </p>
-              <p class="text-lg sm:text-xl font-semibold text-brandGold">
+              <p class="text-base sm:text-xl font-semibold text-brandGold">
                 Tapat na Pamamahala, May Pananagutang Serbisyo.
               </p>
             </div>
 
             <!-- Brand Tricolor Bar -->
-            <div class="flex items-center gap-2 pt-1">
+            <div class="flex items-center gap-2 pt-0.5">
               <span class="h-1.5 w-14 rounded-full bg-brandGold"></span>
               <span class="h-1.5 w-10 rounded-full bg-brandRed"></span>
               <span class="h-1.5 w-7 rounded-full bg-brandGreen"></span>
             </div>
 
-            <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+            <p class="text-sm sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
               A cleaner, safer, more organized, and productive subdivision built through transparent governance, fair community rules, and active homeowner participation.
             </p>
 
-            <div class="flex flex-wrap gap-4 pt-2">
-              <a href="#candidates" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-brandRed text-white font-extrabold text-base hover:bg-red-700 transition-all shadow-lg shadow-red-950/30">
+            <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2">
+              <a href="#candidates" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-xl bg-brandRed text-white font-extrabold text-sm sm:text-base hover:bg-red-700 transition-all shadow-lg shadow-red-950/30">
                 Meet Your Candidates
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                 </svg>
               </a>
-              <a href="#projects" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white text-brandNavy font-extrabold text-base hover:bg-brandGold hover:text-brandNavy transition-all shadow-lg">
+              <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-7 sm:py-4 rounded-xl bg-white text-brandNavy font-extrabold text-sm sm:text-base hover:bg-brandGold hover:text-brandNavy transition-all shadow-lg">
                 Explore Action Projects
               </a>
             </div>
@@ -190,12 +206,12 @@
 
           <!-- Right Hero Official Logo Card -->
           <div class="lg:col-span-5">
-            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-brandGold/40">
-              <img src="logo.jpeg" alt="Bagong Carmel Official Campaign Logo" class="w-full h-auto object-contain" />
+            <div class="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl border-4 border-brandGold/40">
+              <img src="logo.jpeg" alt="Bagong Carmel Official Campaign Logo" class="w-full max-w-[320px] sm:max-w-full mx-auto h-auto object-contain" />
 
-              <div class="mt-6 pt-5 border-t border-slate-200 text-center">
-                <p class="text-xs font-extrabold uppercase tracking-widest text-brandRed mb-1.5">Your HOA Board Slate</p>
-                <p class="text-sm sm:text-base font-extrabold text-brandNavy">
+              <div class="mt-5 pt-4 border-t border-slate-200 text-center">
+                <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-brandRed mb-1.5">Your HOA Board Slate</p>
+                <p class="text-xs sm:text-base font-extrabold text-brandNavy leading-relaxed">
                   Joanna Sacdalan • Rio R. Ojastro • Jan Rannaly Samaniego
                 </p>
               </div>
@@ -208,102 +224,102 @@
     <!-- ===================================================================== -->
     <!-- SECTION 2: MEET YOUR CANDIDATES                                       -->
     <!-- ===================================================================== -->
-    <section id="candidates" data-slide-title="Meet Your Candidates" class="slide-section py-16 sm:py-24 bg-white">
+    <section id="candidates" data-slide-title="Meet Your Candidates" class="slide-section py-12 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Team Bagong Carmel • Candidate Portfolio</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy">Meet Your HOA Board Candidates</h2>
-          <div class="flex items-center gap-1.5 mt-4 mb-4">
+        <div class="max-w-3xl mb-8 sm:mb-12">
+          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Team Bagong Carmel • Candidate Portfolio</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy">Meet Your HOA Board Candidates</h2>
+          <div class="flex items-center gap-1.5 mt-3 mb-3 sm:mt-4 sm:mb-4">
             <span class="h-1 w-12 rounded-full bg-brandGold"></span>
             <span class="h-1 w-8 rounded-full bg-brandRed"></span>
             <span class="h-1 w-5 rounded-full bg-brandGreen"></span>
           </div>
-          <p class="text-lg text-slate-700 leading-relaxed">
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed">
             Three complementary professionals united by one mission: bringing operational discipline, financial integrity, and proactive security to Carmel Village Phase 2.
           </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
+        <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
           <!-- Candidate 1: Joanna Sacdalan -->
-          <article class="bg-brandCanvas rounded-2xl p-7 border border-slate-200 hover:border-brandNavy/40 hover:shadow-xl transition-all flex flex-col justify-between">
+          <article class="bg-brandCanvas rounded-2xl p-5 sm:p-7 border border-slate-200 border-t-4 border-t-brandRed hover:border-brandNavy/40 hover:shadow-xl transition-all flex flex-col justify-between">
             <div>
-              <div class="w-full h-72 mb-5 flex items-end justify-center bg-transparent">
+              <div class="w-full h-56 sm:h-72 mb-4 sm:mb-5 flex items-end justify-center bg-transparent">
                 <img src="Joan.png" alt="Joanna Sacdalan" class="h-full w-auto max-w-full object-contain object-bottom" />
               </div>
 
-              <div class="mb-5">
-                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-brandRed">Candidate for HOA Board</span>
+              <div class="mb-4 sm:mb-5">
+                <span class="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-brandRed">Candidate for HOA Board</span>
                 <h3 class="text-xl font-extrabold text-brandNavy">Joanna Sacdalan</h3>
                 <p class="text-sm font-bold text-slate-600">Entrepreneur &amp; Business Consultant</p>
               </div>
 
-              <p class="text-slate-700 text-base leading-relaxed mb-6">
-                Committed to building clear operational manuals, functional committees, and sustainable livelihood initiatives so our subdivision runs smoothly and productively.
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
+                Currently building clear operational manuals, functional committees, active senior engagement, and sustainable livelihood initiatives so our subdivision runs smoothly and productively.
               </p>
             </div>
 
             <div class="pt-4 border-t border-slate-200">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Core Focus Areas</p>
+              <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Core Focus Areas</p>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-brandNavy/10 text-brandNavy text-xs font-bold">Strategic Operations</span>
-                <span class="px-3 py-1.5 rounded-lg bg-brandGold/25 text-brandNavy text-xs font-bold">Organizational Systems</span>
-                <span class="px-3 py-1.5 rounded-lg bg-brandGreen/15 text-brandGreen text-xs font-bold">Community Livelihood &amp; Growth</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandNavy/10 text-brandNavy text-xs font-bold">Strategic Operations</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandGold/25 text-brandNavy text-xs font-bold">Organizational Systems</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandGreen/15 text-brandGreen text-xs font-bold">Community Livelihood</span>
               </div>
             </div>
           </article>
 
           <!-- Candidate 2: Rio R. Ojastro -->
-          <article class="bg-brandCanvas rounded-2xl p-7 border border-slate-200 hover:border-brandNavy/40 hover:shadow-xl transition-all flex flex-col justify-between">
+          <article class="bg-brandCanvas rounded-2xl p-5 sm:p-7 border border-slate-200 border-t-4 border-t-brandRed hover:border-brandNavy/40 hover:shadow-xl transition-all flex flex-col justify-between">
             <div>
-              <div class="w-full h-72 mb-5 flex items-end justify-center bg-transparent">
+              <div class="w-full h-56 sm:h-72 mb-4 sm:mb-5 flex items-end justify-center bg-transparent">
                 <img src="Rio.png" alt="Rio R. Ojastro" class="h-full w-auto max-w-full object-contain object-bottom" />
               </div>
 
-              <div class="mb-5">
-                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-brandRed">Candidate for HOA Board</span>
+              <div class="mb-4 sm:mb-5">
+                <span class="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-brandRed">Candidate for HOA Board</span>
                 <h3 class="text-xl font-extrabold text-brandNavy">Rio R. Ojastro</h3>
                 <p class="text-sm font-bold text-slate-600">Accountant</p>
               </div>
 
-              <p class="text-slate-700 text-base leading-relaxed mb-6">
-                Dedicated to ensuring every peso of HOA dues, water collections, and parking revenue is properly documented, audited, and reported openly to every homeowner.
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
+                Currently reviewing financial reporting, dues controls, and audit processes to ensure every peso of HOA dues, water collections, and parking revenue is properly documented and reported openly.
               </p>
             </div>
 
             <div class="pt-4 border-t border-slate-200">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Core Focus Areas</p>
+              <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Core Focus Areas</p>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-brandNavy/10 text-brandNavy text-xs font-bold">Financial Transparency</span>
-                <span class="px-3 py-1.5 rounded-lg bg-brandRed/10 text-brandRed text-xs font-bold">Audit Controls</span>
-                <span class="px-3 py-1.5 rounded-lg bg-brandGold/25 text-brandNavy text-xs font-bold">Budget Planning &amp; Dues</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandNavy/10 text-brandNavy text-xs font-bold">Financial Transparency</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandRed/10 text-brandRed text-xs font-bold">Audit Controls</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandGold/25 text-brandNavy text-xs font-bold">Budget &amp; Dues</span>
               </div>
             </div>
           </article>
 
           <!-- Candidate 3: Jan Rannaly Samaniego -->
-          <article class="bg-brandCanvas rounded-2xl p-7 border border-slate-200 hover:border-brandNavy/40 hover:shadow-xl transition-all flex flex-col justify-between">
+          <article class="bg-brandCanvas rounded-2xl p-5 sm:p-7 border border-slate-200 border-t-4 border-t-brandRed hover:border-brandNavy/40 hover:shadow-xl transition-all flex flex-col justify-between">
             <div>
-              <div class="w-full h-72 mb-5 flex items-end justify-center bg-transparent">
+              <div class="w-full h-56 sm:h-72 mb-4 sm:mb-5 flex items-end justify-center bg-transparent">
                 <img src="Jan.png" alt="Jan Rannaly Samaniego" class="h-full w-auto max-w-full object-contain object-bottom" />
               </div>
 
-              <div class="mb-5">
-                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-brandRed">Candidate for HOA Board</span>
+              <div class="mb-4 sm:mb-5">
+                <span class="inline-block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-brandRed">Candidate for HOA Board</span>
                 <h3 class="text-xl font-extrabold text-brandNavy">Jan Rannaly Samaniego</h3>
                 <p class="text-sm font-bold text-slate-600">Fraud Analyst / Criminologist</p>
               </div>
 
-              <p class="text-slate-700 text-base leading-relaxed mb-6">
-                Focused on strengthening gate monitoring, CCTV coverage, disaster readiness, and property protection while upholding strict accountability and fair community rules.
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
+                Currently assessing gate traffic flow, CCTV coverage, disaster readiness drills, and property protection while upholding strict accountability and fair community rules.
               </p>
             </div>
 
             <div class="pt-4 border-t border-slate-200">
-              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Core Focus Areas</p>
+              <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Core Focus Areas</p>
               <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1.5 rounded-lg bg-brandRed/10 text-brandRed text-xs font-bold">Peace &amp; Order</span>
-                <span class="px-3 py-1.5 rounded-lg bg-brandNavy/10 text-brandNavy text-xs font-bold">Security &amp; CCTV</span>
-                <span class="px-3 py-1.5 rounded-lg bg-brandGreen/15 text-brandGreen text-xs font-bold">Risk &amp; Property Protection</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandRed/10 text-brandRed text-xs font-bold">Peace &amp; Order</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandNavy/10 text-brandNavy text-xs font-bold">Security &amp; CCTV</span>
+                <span class="px-2.5 py-1.5 rounded-lg bg-brandGreen/15 text-brandGreen text-xs font-bold">Property Protection</span>
               </div>
             </div>
           </article>
@@ -314,12 +330,12 @@
     <!-- ===================================================================== -->
     <!-- SECTION 3: WHAT IS AN HOA & ITS MEMBERS + GOOD GOVERNANCE             -->
     <!-- ===================================================================== -->
-    <section id="hoa-vision" data-slide-title="HOA & Good Governance" class="slide-section py-16 sm:py-24 bg-brandCanvas border-y border-slate-200">
+    <section id="hoa-vision" data-slide-title="HOA & Good Governance" class="slide-section py-12 sm:py-24 bg-brandCanvas border-y border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Shared Ownership &amp; Continuity</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy">The HOA Belongs to All Members</h2>
-          <div class="flex items-center gap-1.5 mt-4">
+        <div class="max-w-3xl mb-8 sm:mb-12">
+          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Shared Ownership &amp; Continuity</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy">The HOA Belongs to All Members</h2>
+          <div class="flex items-center gap-1.5 mt-3 sm:mt-4">
             <span class="h-1 w-12 rounded-full bg-brandGold"></span>
             <span class="h-1 w-8 rounded-full bg-brandRed"></span>
             <span class="h-1 w-5 rounded-full bg-brandGreen"></span>
@@ -327,77 +343,77 @@
         </div>
 
         <!-- Two-Column Explanation -->
-        <div class="grid lg:grid-cols-2 gap-8 mb-10">
-          <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brandNavy text-brandGold mb-5">
+        <div class="grid lg:grid-cols-2 gap-5 sm:gap-8 mb-8 sm:mb-10">
+          <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brandNavy text-brandGold mb-4">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
               </svg>
             </div>
-            <h3 class="text-2xl font-extrabold text-brandNavy mb-3">What Is an HOA &amp; Its Members?</h3>
-            <p class="text-slate-700 leading-relaxed mb-4">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-brandNavy mb-2.5">What Is an HOA &amp; Its Members?</h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-3">
               A Homeowners' Association (HOA) is a registered community organization under Philippine law (RA 9904) composed of <strong>every homeowner and lot buyer</strong> in Carmel Village Phase 2.
             </p>
-            <p class="text-slate-700 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
               Every member is a <strong>stakeholder</strong> with shared ownership, a voice in community decisions, and a vested interest in protecting our village's safety, cleanliness, utilities, and property values.
             </p>
           </div>
 
-          <div class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brandRed text-white mb-5">
+          <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-brandRed text-white mb-4">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
               </svg>
             </div>
-            <h3 class="text-2xl font-extrabold text-brandNavy mb-3">The True Role of the Board</h3>
-            <p class="text-slate-700 leading-relaxed mb-4">
+            <h3 class="text-xl sm:text-2xl font-extrabold text-brandNavy mb-2.5">The True Role of the Board</h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-3">
               The Board of Directors and officers do <strong>not</strong> own or control the HOA. Their role is to provide <strong>leadership, guidance, coordination, and accountable service</strong> on behalf of the entire membership.
             </p>
-            <p class="text-slate-700 leading-relaxed">
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
               When members are actively included, decisions become more representative, transparency improves, and future leaders inherit organized systems instead of starting from zero.
             </p>
           </div>
         </div>
 
         <!-- Highlight Quote -->
-        <blockquote class="bg-brandNavy text-white rounded-2xl p-7 sm:p-9 mb-12 border-l-8 border-brandGold shadow-lg">
-          <p class="text-xl sm:text-2xl font-extrabold leading-snug">
+        <blockquote class="bg-brandNavy text-white rounded-2xl p-5 sm:p-9 mb-10 sm:mb-12 border-l-8 border-brandGold shadow-lg">
+          <p class="text-lg sm:text-2xl font-extrabold leading-snug">
             “Listening is just as important as leading. Leadership provides direction, but the strength of the association comes from its people.”
           </p>
         </blockquote>
 
         <!-- Good Governance & Continuity 6-Card Grid -->
         <div>
-          <h3 class="text-2xl font-extrabold text-brandNavy mb-6">Building a Stronger HOA: Good Governance &amp; Continuity</h3>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-brandNavy mb-5 sm:mb-6">Building a Stronger HOA: Good Governance &amp; Continuity</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brandRed">01 • Systems</span>
-              <h4 class="text-lg font-extrabold text-brandNavy mt-1 mb-2">Clear Operations Manual</h4>
+              <h4 class="text-base sm:text-lg font-extrabold text-brandNavy mt-1 mb-1.5">Clear Operations Manual</h4>
               <p class="text-sm text-slate-700 leading-relaxed">Documented procedures for collections, finance, maintenance, security, water operations, complaints, and procurement.</p>
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brandRed">02 • Accountability</span>
-              <h4 class="text-lg font-extrabold text-brandNavy mt-1 mb-2">Clear Roles &amp; Responsibilities</h4>
+              <h4 class="text-base sm:text-lg font-extrabold text-brandNavy mt-1 mb-1.5">Clear Roles &amp; Responsibilities</h4>
               <p class="text-sm text-slate-700 leading-relaxed">Defined scope of authority and accountability for every officer and working committee.</p>
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brandRed">03 • Oversight</span>
-              <h4 class="text-lg font-extrabold text-brandNavy mt-1 mb-2">Checks &amp; Balances</h4>
+              <h4 class="text-base sm:text-lg font-extrabold text-brandNavy mt-1 mb-1.5">Checks &amp; Balances</h4>
               <p class="text-sm text-slate-700 leading-relaxed">Structured review, dual-signatory approval, documentation, and transparent reporting for all transactions.</p>
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brandGreen">04 • Legal Alignment</span>
-              <h4 class="text-lg font-extrabold text-brandNavy mt-1 mb-2">Review of Existing Bylaws</h4>
+              <h4 class="text-base sm:text-lg font-extrabold text-brandNavy mt-1 mb-1.5">Review of Existing Bylaws</h4>
               <p class="text-sm text-slate-700 leading-relaxed">Update outdated provisions to match present community needs through consultation, legal review, and member approval.</p>
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brandGreen">05 • Continuity</span>
-              <h4 class="text-lg font-extrabold text-brandNavy mt-1 mb-2">Proper Documentation &amp; Turnover</h4>
+              <h4 class="text-base sm:text-lg font-extrabold text-brandNavy mt-1 mb-1.5">Proper Documentation &amp; Turnover</h4>
               <p class="text-sm text-slate-700 leading-relaxed">Organized records, financial files, and project histories so members and future boards never start from scratch.</p>
             </div>
-            <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
               <span class="text-xs font-extrabold uppercase tracking-wider text-brandGreen">06 • Inclusion</span>
-              <h4 class="text-lg font-extrabold text-brandNavy mt-1 mb-2">Inclusive Decision-Making</h4>
+              <h4 class="text-base sm:text-lg font-extrabold text-brandNavy mt-1 mb-1.5">Inclusive Decision-Making</h4>
               <p class="text-sm text-slate-700 leading-relaxed">Regular homeowner consultations and active committee participation before major community decisions are made.</p>
             </div>
           </div>
@@ -406,44 +422,44 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: OUR 5 STRATEGIC PRIORITIES (INTERACTIVE TABS)              -->
+    <!-- SECTION 4: OUR 5 STRATEGIC PRIORITIES (SWIPEABLE MOBILE TABS)         -->
     <!-- ===================================================================== -->
-    <section id="priorities" data-slide-title="Our 5 Strategic Priorities" class="slide-section py-16 sm:py-24 bg-white">
+    <section id="priorities" data-slide-title="Our 5 Strategic Priorities" class="slide-section py-12 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-10">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Part 1 • Strategic Targets</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy">Our 5 Core HOA Priorities</h2>
-          <div class="flex items-center gap-1.5 mt-4 mb-4">
+        <div class="max-w-3xl mb-6 sm:mb-10">
+          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Part 1 • Strategic Targets</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy">Our 5 Core HOA Priorities</h2>
+          <div class="flex items-center gap-1.5 mt-3 mb-3 sm:mt-4 sm:mb-4">
             <span class="h-1 w-12 rounded-full bg-brandGold"></span>
             <span class="h-1 w-8 rounded-full bg-brandRed"></span>
             <span class="h-1 w-5 rounded-full bg-brandGreen"></span>
           </div>
-          <p class="text-lg text-slate-700">
-            Select a priority below to explore our exact commitments and how each pillar strengthens Carmel Village Phase 2.
+          <p class="text-base sm:text-lg text-slate-700">
+            Tap a priority below to explore our exact commitments for Carmel Village Phase 2.
           </p>
         </div>
 
-        <!-- Interactive Priority Tabs -->
-        <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="HOA Strategic Priorities">
-          <button type="button" data-priority-tab="1" class="priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-brandNavy text-white shadow-md">
-            Priority 1: Transparency
+        <!-- Horizontally Scrollable Mobile Tabs / Wrapping Desktop Tabs -->
+        <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-2 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="HOA Strategic Priorities">
+          <button type="button" data-priority-tab="1" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-brandNavy text-white shadow-md">
+            1. Transparency
           </button>
-          <button type="button" data-priority-tab="2" class="priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Priority 2: Maintenance &amp; Pets
+          <button type="button" data-priority-tab="2" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            2. Maintenance, Gate &amp; Pets
           </button>
-          <button type="button" data-priority-tab="3" class="priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Priority 3: Security &amp; Safety
+          <button type="button" data-priority-tab="3" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            3. Security &amp; Safety
           </button>
-          <button type="button" data-priority-tab="4" class="priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Priority 4: Participation &amp; App
+          <button type="button" data-priority-tab="4" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            4. Participation, Seniors &amp; App
           </button>
-          <button type="button" data-priority-tab="5" class="priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            Priority 5: Water &amp; Livelihood
+          <button type="button" data-priority-tab="5" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            5. Water, Vendors &amp; Livelihood
           </button>
         </div>
 
         <!-- Priority Panel Display -->
-        <div id="priorityPanel" class="bg-brandCanvas rounded-3xl p-7 sm:p-10 border border-slate-200 shadow-sm">
+        <div id="priorityPanel" class="bg-brandCanvas rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm">
           <!-- Populated dynamically by JS -->
         </div>
       </div>
@@ -452,35 +468,35 @@
     <!-- ===================================================================== -->
     <!-- SECTION 5: 8 TARGETED ACTION PROJECTS (FILTERABLE + MODAL DETAILS)    -->
     <!-- ===================================================================== -->
-    <section id="projects" data-slide-title="8 Targeted Action Projects" class="slide-section py-16 sm:py-24 bg-brandCanvas border-y border-slate-200">
+    <section id="projects" data-slide-title="8 Targeted Action Projects" class="slide-section py-12 sm:py-24 bg-brandCanvas border-y border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10">
           <div class="max-w-2xl">
-            <p class="text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Part 2 • Concrete Execution Roadmap</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy">8 Targeted Action Projects</h2>
-            <div class="flex items-center gap-1.5 mt-4 mb-4">
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">Part 2 • Concrete Execution Roadmap</p>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy">8 Targeted Action Projects</h2>
+            <div class="flex items-center gap-1.5 mt-3 mb-3 sm:mt-4 sm:mb-4">
               <span class="h-1 w-12 rounded-full bg-brandGold"></span>
               <span class="h-1 w-8 rounded-full bg-brandRed"></span>
               <span class="h-1 w-5 rounded-full bg-brandGreen"></span>
             </div>
-            <p class="text-lg text-slate-700">
-              Every priority is backed by concrete, actionable projects. Filter by priority or click any project card to view the full execution plan.
+            <p class="text-base sm:text-lg text-slate-700">
+              Filter by priority or tap any project card to view the step-by-step execution plan.
             </p>
           </div>
 
-          <!-- Filter Buttons -->
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-project-filter="all" class="project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-brandNavy text-white cursor-pointer">All (8)</button>
-            <button type="button" data-project-filter="1" class="project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 1</button>
-            <button type="button" data-project-filter="2" class="project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 2</button>
-            <button type="button" data-project-filter="3" class="project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 3</button>
-            <button type="button" data-project-filter="4" class="project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 4</button>
-            <button type="button" data-project-filter="5" class="project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 5</button>
+          <!-- Swipeable Mobile Filter Buttons -->
+          <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+            <button type="button" data-project-filter="all" class="project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brandNavy text-white cursor-pointer">All (8)</button>
+            <button type="button" data-project-filter="1" class="project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 1</button>
+            <button type="button" data-project-filter="2" class="project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 2</button>
+            <button type="button" data-project-filter="3" class="project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 3</button>
+            <button type="button" data-project-filter="4" class="project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 4</button>
+            <button type="button" data-project-filter="5" class="project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">Priority 5</button>
           </div>
         </div>
 
         <!-- Projects Grid -->
-        <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           <!-- Populated dynamically by JS -->
         </div>
       </div>
@@ -489,99 +505,99 @@
     <!-- ===================================================================== -->
     <!-- SECTION 6: TASK FORCES & STANDING COMMITTEES                          -->
     <!-- ===================================================================== -->
-    <section id="committees" data-slide-title="Task Forces & Committees" class="slide-section py-16 sm:py-24 bg-white">
+    <section id="committees" data-slide-title="Task Forces & Committees" class="slide-section py-12 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
-          <p class="text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">People-Powered Execution</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy">Task Forces &amp; Standing Committees</h2>
-          <div class="flex items-center gap-1.5 mt-4 mb-4">
+        <div class="max-w-3xl mb-8 sm:mb-12">
+          <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-brandRed mb-2">People-Powered Execution</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy">Task Forces &amp; Standing Committees</h2>
+          <div class="flex items-center gap-1.5 mt-3 mb-3 sm:mt-4 sm:mb-4">
             <span class="h-1 w-12 rounded-full bg-brandGold"></span>
             <span class="h-1 w-8 rounded-full bg-brandRed"></span>
             <span class="h-1 w-5 rounded-full bg-brandGreen"></span>
           </div>
-          <p class="text-lg text-slate-700">
+          <p class="text-base sm:text-lg text-slate-700">
             We will establish dedicated Task Forces for every project, reactivate existing HOA committees, and hold regular homeowner and committee meetings.
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8">
+        <div class="grid lg:grid-cols-12 gap-6 sm:gap-8">
           <!-- 8 Dedicated Project Task Forces -->
-          <div class="lg:col-span-7 bg-brandCanvas rounded-2xl p-6 sm:p-8 border border-slate-200">
-            <h3 class="text-xl font-extrabold text-brandNavy mb-5 flex items-center gap-2.5">
-              <span class="w-3 h-3 rounded-full bg-brandRed"></span>
+          <div class="lg:col-span-7 bg-brandCanvas rounded-2xl p-5 sm:p-8 border border-slate-200">
+            <h3 class="text-lg sm:text-xl font-extrabold text-brandNavy mb-4 sm:mb-5 flex items-center gap-2.5">
+              <span class="w-3 h-3 rounded-full bg-brandRed shrink-0"></span>
               8 Dedicated Project Task Forces
             </h3>
-            <div class="grid sm:grid-cols-2 gap-4">
+            <div class="grid sm:grid-cols-2 gap-3.5 sm:gap-4">
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandRed">PROJECT 01</p>
-                <p class="font-extrabold text-brandNavy">Finance &amp; Dues Task Force</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Finance &amp; Dues Task Force</p>
                 <p class="text-xs text-slate-600 mt-1">Monthly ledger, reminders &amp; approval controls</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandRed">PROJECT 02</p>
-                <p class="font-extrabold text-brandNavy">Upkeep &amp; Parking Task Force</p>
-                <p class="text-xs text-slate-600 mt-1">Salaried crew, street clearing &amp; common parking</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Upkeep, Terminal, Gate &amp; Vendor Task Force</p>
+                <p class="text-xs text-slate-600 mt-1">Covered tricycle terminal, gate lanes, vendor rules &amp; upkeep crew</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandRed">PROJECT 03</p>
-                <p class="font-extrabold text-brandNavy">Electrification &amp; Meralco Task Force</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Electrification &amp; Meralco Task Force</p>
                 <p class="text-xs text-slate-600 mt-1">DHSUD claim, ROW permits &amp; Group PCA</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandGreen">PROJECT 04</p>
-                <p class="font-extrabold text-brandNavy">Animal Welfare Task Force</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Animal Welfare Task Force</p>
                 <p class="text-xs text-slate-600 mt-1">Pet registry, anti-rabies &amp; spay/neuter drives</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandRed">PROJECT 05</p>
-                <p class="font-extrabold text-brandNavy">Peace, CCTV &amp; Drills Task Force</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Peace, CCTV &amp; Drills Task Force</p>
                 <p class="text-xs text-slate-600 mt-1">Gate protocols, patrols &amp; earthquake drills</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandRed">PROJECT 06</p>
-                <p class="font-extrabold text-brandNavy">Asset &amp; Insurance Task Force</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Asset &amp; Insurance Task Force</p>
                 <p class="text-xs text-slate-600 mt-1">HOA infrastructure, vacant lots &amp; insurance</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandNavy">PROJECT 07</p>
-                <p class="font-extrabold text-brandNavy">Digital App &amp; Comms Task Force</p>
-                <p class="text-xs text-slate-600 mt-1">Mobile app rollout, announcements &amp; tickets</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Digital App, Seniors &amp; Comms Task Force</p>
+                <p class="text-xs text-slate-600 mt-1">Mobile app rollout, active senior programs &amp; tickets</p>
               </div>
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-extrabold text-brandGreen">PROJECT 08</p>
-                <p class="font-extrabold text-brandNavy">Water, Solar &amp; Livelihood Task Force</p>
+                <p class="font-extrabold text-brandNavy text-sm sm:text-base">Water, Solar &amp; Livelihood Task Force</p>
                 <p class="text-xs text-slate-600 mt-1">Deep-well testing, solar lights &amp; gardens</p>
               </div>
             </div>
           </div>
 
           <!-- 5 Standing Community Committees -->
-          <div class="lg:col-span-5 bg-brandNavy text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col justify-between">
+          <div class="lg:col-span-5 bg-brandNavy text-white rounded-2xl p-5 sm:p-8 shadow-lg flex flex-col justify-between">
             <div>
-              <h3 class="text-xl font-extrabold text-brandGold mb-5 flex items-center gap-2.5">
-                <span class="w-3 h-3 rounded-full bg-brandGold"></span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-brandGold mb-4 sm:mb-5 flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-brandGold shrink-0"></span>
                 Standing Community Committees
               </h3>
-              <ul class="space-y-4">
+              <ul class="space-y-3 sm:space-y-4">
                 <li class="bg-white/10 rounded-xl p-4 border border-white/15">
-                  <p class="font-extrabold text-white">Youth &amp; Sports Committee</p>
-                  <p class="text-sm text-slate-200 mt-0.5">Youth leadership, sports leagues, and positive community engagement.</p>
+                  <p class="font-extrabold text-white text-sm sm:text-base">Youth &amp; Sports Committee</p>
+                  <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Youth leadership, sports leagues, and positive community engagement.</p>
                 </li>
                 <li class="bg-white/10 rounded-xl p-4 border border-white/15">
-                  <p class="font-extrabold text-white">Senior &amp; Health Committee</p>
-                  <p class="text-sm text-slate-200 mt-0.5">Senior citizen welfare, medical missions, and wellness programs.</p>
+                  <p class="font-extrabold text-white text-sm sm:text-base">Senior &amp; Health Committee</p>
+                  <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Active and productive senior citizen programs, wellness, mentorship, and medical missions.</p>
                 </li>
                 <li class="bg-white/10 rounded-xl p-4 border border-white/15">
-                  <p class="font-extrabold text-white">Water System Committee</p>
-                  <p class="text-sm text-slate-200 mt-0.5">24-hour deep-well monitoring, water testing, and transparent water accounting.</p>
+                  <p class="font-extrabold text-white text-sm sm:text-base">Water System Committee</p>
+                  <p class="text-xs sm:text-sm text-slate-200 mt-0.5">24-hour deep-well monitoring, water testing, and transparent water accounting.</p>
                 </li>
                 <li class="bg-white/10 rounded-xl p-4 border border-white/15">
-                  <p class="font-extrabold text-white">Grievance &amp; Mediation Committee</p>
-                  <p class="text-sm text-slate-200 mt-0.5">Fair, peaceful resolution of neighbor concerns and feedback.</p>
+                  <p class="font-extrabold text-white text-sm sm:text-base">Grievance &amp; Mediation Committee</p>
+                  <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Fair, peaceful resolution of neighbor concerns and feedback.</p>
                 </li>
                 <li class="bg-white/10 rounded-xl p-4 border border-white/15">
-                  <p class="font-extrabold text-white">Audit &amp; Oversight Committee</p>
-                  <p class="text-sm text-slate-200 mt-0.5">Independent quarterly reviews of HOA funds, projects, and compliance.</p>
+                  <p class="font-extrabold text-white text-sm sm:text-base">Audit &amp; Oversight Committee</p>
+                  <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Independent quarterly reviews of HOA funds, projects, and compliance.</p>
                 </li>
               </ul>
             </div>
@@ -593,61 +609,81 @@
     <!-- ===================================================================== -->
     <!-- SECTION 7: CLOSING VISION & VOTE CALL-TO-ACTION BANNER                -->
     <!-- ===================================================================== -->
-    <section id="vote" data-slide-title="Vote Bagong Carmel" class="slide-section py-16 sm:py-24 bg-brandNavy text-white">
+    <section id="vote" data-slide-title="Vote Bagong Carmel" class="slide-section py-12 sm:py-24 bg-brandNavy text-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="text-sm font-extrabold uppercase tracking-widest text-brandGold mb-4">Our Vision for Carmel Village Phase 2</p>
+        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-brandGold mb-3 sm:mb-4">Our Vision for Carmel Village Phase 2</p>
 
-        <blockquote class="text-2xl sm:text-4xl font-extrabold leading-tight text-white mb-8">
+        <blockquote class="text-xl sm:text-4xl font-extrabold leading-tight text-white mb-6 sm:mb-8">
           “We don't just want to lead an HOA. We want to build an organization that will continue to serve our community, even after we are gone.”
         </blockquote>
 
-        <div class="flex items-center justify-center gap-2 mb-10">
+        <div class="flex items-center justify-center gap-2 mb-8 sm:mb-10">
           <span class="h-1.5 w-16 rounded-full bg-brandGold"></span>
           <span class="h-1.5 w-12 rounded-full bg-brandRed"></span>
           <span class="h-1.5 w-8 rounded-full bg-brandGreen"></span>
         </div>
 
         <!-- Prominent Vote Bagong Carmel Slate Card -->
-        <div class="bg-white text-brandNavy rounded-3xl p-7 sm:p-10 shadow-2xl border-4 border-brandGold/50 mb-10">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-4">
+        <div class="bg-white text-brandNavy rounded-2xl sm:rounded-3xl p-5 sm:p-10 shadow-2xl border-4 border-brandGold/50 mb-8 sm:mb-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brandRed text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider mb-3 sm:mb-4">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
             Vote Bagong Carmel
           </div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavy mb-2">Honest Leadership. Meaningful Action.</h2>
-          <p class="text-base font-bold text-slate-600 mb-8">Tapat na Pamamahala, May Pananagutang Serbisyo.</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy mb-1.5 sm:mb-2">Honest Leadership. Meaningful Action.</h2>
+          <p class="text-sm sm:text-base font-bold text-slate-600 mb-6 sm:mb-8">Tapat na Pamamahala, May Pananagutang Serbisyo.</p>
 
-          <div class="grid sm:grid-cols-3 gap-6 pt-6 border-t border-slate-200">
+          <div class="grid sm:grid-cols-3 gap-4 sm:gap-6 pt-5 sm:pt-6 border-t border-slate-200">
             <div class="p-4 rounded-2xl bg-brandCanvas border border-slate-200">
-              <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-brandGold/70 bg-white shadow-md">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-brandGold/70 bg-white shadow-md">
                 <img src="Joan.png" alt="Joanna Sacdalan" class="w-full h-full object-cover object-top" />
               </div>
-              <p class="text-xl font-extrabold text-brandNavy">Joanna Sacdalan</p>
-              <p class="text-sm font-bold text-brandRed mt-1">Entrepreneur &amp; Business Consultant</p>
+              <p class="text-lg sm:text-xl font-extrabold text-brandNavy">Joanna Sacdalan</p>
+              <p class="text-xs sm:text-sm font-bold text-brandRed mt-1">Entrepreneur &amp; Business Consultant</p>
             </div>
             <div class="p-4 rounded-2xl bg-brandCanvas border border-slate-200">
-              <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-brandGold/70 bg-white shadow-md">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-brandGold/70 bg-white shadow-md">
                 <img src="Rio.png" alt="Rio R. Ojastro" class="w-full h-full object-cover object-top" />
               </div>
-              <p class="text-xl font-extrabold text-brandNavy">Rio R. Ojastro</p>
-              <p class="text-sm font-bold text-brandRed mt-1">Accountant</p>
+              <p class="text-lg sm:text-xl font-extrabold text-brandNavy">Rio R. Ojastro</p>
+              <p class="text-xs sm:text-sm font-bold text-brandRed mt-1">Accountant</p>
             </div>
             <div class="p-4 rounded-2xl bg-brandCanvas border border-slate-200">
-              <div class="w-24 h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-brandGold/70 bg-white shadow-md">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 rounded-full overflow-hidden border-4 border-brandGold/70 bg-white shadow-md">
                 <img src="Jan.png" alt="Jan Rannaly Samaniego" class="w-full h-full object-cover object-top" />
               </div>
-              <p class="text-xl font-extrabold text-brandNavy">Jan Rannaly Samaniego</p>
-              <p class="text-sm font-bold text-brandRed mt-1">Fraud Analyst / Criminologist</p>
+              <p class="text-lg sm:text-xl font-extrabold text-brandNavy">Jan Rannaly Samaniego</p>
+              <p class="text-xs sm:text-sm font-bold text-brandRed mt-1">Fraud Analyst / Criminologist</p>
+            </div>
+          </div>
+
+          <!-- Scannable QR Code & Direct URL Fallback Block -->
+          <div class="mt-6 sm:mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <div class="p-2 bg-white rounded-2xl border-2 border-brandNavy/20 shadow-sm shrink-0">
+              <img src="qr.jpg" alt="Scan QR Code for Bagong Carmel Full Platform" class="w-28 h-28 object-contain" />
+            </div>
+            <div class="text-center sm:text-left max-w-md w-full">
+              <p class="text-xs font-extrabold uppercase tracking-widest text-brandRed">Scan or Visit Online</p>
+              <p class="text-base sm:text-lg font-extrabold text-brandNavy mt-0.5">Access &amp; Share Our Full Campaign Platform</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">Scan the QR code with your phone camera, or use the direct link below:</p>
+              <div class="mt-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <a href="https://community.bagongcarmel2027.workers.dev/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-brandNavy/10 text-brandNavy font-extrabold text-xs break-all hover:bg-brandNavy hover:text-white transition-colors text-center sm:text-left">
+                  https://community.bagongcarmel2027.workers.dev/
+                </a>
+                <button id="copyUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-brandNavy text-white text-xs font-extrabold hover:bg-brandRed transition-colors shrink-0 cursor-pointer">
+                  Copy Link
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="space-y-2">
-          <p class="text-sm sm:text-base font-extrabold tracking-widest uppercase text-brandGold">
+        <div class="space-y-1.5 sm:space-y-2">
+          <p class="text-xs sm:text-base font-extrabold tracking-widest uppercase text-brandGold">
             Your Trust. Our Responsibility. Our Community.
           </p>
-          <p class="text-base sm:text-lg font-extrabold tracking-widest uppercase text-slate-200">
+          <p class="text-sm sm:text-lg font-extrabold tracking-widest uppercase text-slate-200">
             Clean. Green. Safe. Productive.
           </p>
         </div>
@@ -656,16 +692,17 @@
 
   </main>
 
-  <!-- Project Execution Detail Modal -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8 relative">
-      <button id="closeModalBtn" type="button" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold cursor-pointer" aria-label="Close Modal">
+  <!-- Project Execution Detail Modal (Mobile Sheet Friendly) -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[88dvh] overflow-y-auto shadow-2xl border border-slate-200 p-5 sm:p-8 relative">
+      <div class="w-12 h-1.5 bg-slate-300 rounded-full mx-auto mb-4 sm:hidden"></div>
+      <button id="closeModalBtn" type="button" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center font-bold cursor-pointer" aria-label="Close Modal">
         ✕
       </button>
       <div id="modalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3"></div>
-      <h3 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-brandNavy mb-3 pr-10"></h3>
-      <p id="modalSummary" class="text-base text-slate-700 leading-relaxed mb-6"></p>
-      <div class="bg-brandCanvas rounded-2xl p-5 border border-slate-200">
+      <h3 id="modalTitle" class="text-xl sm:text-3xl font-extrabold text-brandNavy mb-3 pr-10"></h3>
+      <p id="modalSummary" class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5 sm:mb-6"></p>
+      <div class="bg-brandCanvas rounded-2xl p-4 sm:p-5 border border-slate-200">
         <p class="text-xs font-extrabold uppercase tracking-wider text-brandRed mb-3">Step-by-Step Execution Plan</p>
         <ul id="modalSteps" class="space-y-3 text-sm sm:text-base text-slate-800"></ul>
       </div>
@@ -673,27 +710,27 @@
   </div>
 
   <!-- Presentation Mode Bottom Control Bar -->
-  <div id="presentationBar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-slate-950/95 backdrop-blur-md text-white border-t border-white/15 px-4 py-3.5">
-    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
-      <button id="prevSlideBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 font-bold text-sm transition-colors cursor-pointer">
-        ← Previous
+  <div id="presentationBar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-slate-950/95 backdrop-blur-md text-white border-t border-white/15 px-3 sm:px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
+      <button id="prevSlideBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-white/10 hover:bg-white/20 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+        ← <span class="hidden xs:inline sm:inline">Prev</span>
       </button>
-      <div class="text-center">
-        <p id="slideCounter" class="text-xs font-extrabold uppercase tracking-widest text-brandGold">Slide 1 of 7</p>
-        <p id="slideTitleLabel" class="text-sm font-bold text-white hidden sm:block">Bagong Carmel • Home</p>
+      <div class="text-center min-w-0">
+        <p id="slideCounter" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-brandGold">Slide 1 of 7</p>
+        <p id="slideTitleLabel" class="text-xs sm:text-sm font-bold text-white truncate max-w-[140px] sm:max-w-none">Bagong Carmel • Home</p>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="nextSlideBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brandRed hover:bg-red-700 font-bold text-sm transition-colors cursor-pointer">
-          Next →
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="nextSlideBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-brandRed hover:bg-red-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
+          <span class="hidden xs:inline sm:inline">Next</span> →
         </button>
-        <button id="exitPresentationBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold uppercase tracking-wider cursor-pointer">
+        <button id="exitPresentationBtn" type="button" class="px-3 py-2.5 min-h-[42px] rounded-xl bg-white/10 hover:bg-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider cursor-pointer">
           Exit
         </button>
       </div>
     </div>
   </div>
 
-  <!-- JavaScript: Interactive Priorities, Filterable Projects, Modal & Presentation Mode -->
+  <!-- JavaScript: Interactive Priorities, Filterable Projects, Modal, Copy Link & Presentation Mode -->
   <script>
     // -------------------------------------------------------------------------
     // 1. DATA: 5 STRATEGIC PRIORITIES
@@ -716,15 +753,16 @@
       2: {
         badge: 'Priority 2 • Village Order & Care',
         color: 'bg-brandRed text-white',
-        title: 'Village Maintenance, Order & Animal Welfare',
-        intro: 'Building a cleaner, safer, and more organized subdivision through proactive upkeep and fair community guidelines.',
+        title: 'Village Maintenance, Gate Order & Animal Welfare',
+        intro: 'Building a cleaner, safer, and more organized subdivision through proactive upkeep, orderly traffic flow, and fair community guidelines.',
         points: [
+          'Construct a covered, rain-protected tricycle terminal so commuters stay dry in bad weather and tricycles no longer obstruct the main road.',
+          'Restore the main gate to its intended utilization with dedicated incoming, outgoing, and pedestrian lanes.',
+          'Designate a clean, organized vendor zone so local and incoming vendors follow clear rules without blocking the gate or roadways, keeping the entrance neat and orderly.',
           'Hire regular salaried maintenance staff for preventive road, drainage, streetlight, and grass/tree upkeep.',
           'Establish fair parking guidelines, clear street obstructions/abandoned debris, and utilize common areas for organized parking.',
           'Review MERALCO meter placements and fix exposed, tangled, or fire-hazard long-span electrical wires.',
-          'Monitor vacant lots in coordination with property owners to prevent unauthorized use.',
-          'Promote responsible pet ownership with pet registration, anti-rabies vaccination certificates, and leash/waste cleanup rules.',
-          'Coordinate with City Veterinary Office & NGOs for humane stray care, free vaccination, and spay/neuter drives.'
+          'Promote responsible pet ownership (registration, anti-rabies certificates, leash/cleanup rules) and partner with LGU/NGOs for humane stray care and free vaccination/spay-neuter drives.'
         ]
       },
       3: {
@@ -733,7 +771,7 @@
         title: 'Security, Safety & Asset Protection',
         intro: 'Protecting our families, homes, and HOA-owned infrastructure through stronger security and disaster readiness.',
         points: [
-          'Proper management and monitoring of village entry/exit points and improved visitor registration.',
+          'Proper management and monitoring of village entry/exit points and improved visitor registration, including clear rules for incoming outside vendors.',
           'Review existing CCTV coverage, address blind spots, and assess the need for an additional roving guard.',
           'Conduct regular community earthquake and fire drills with clear safe assembly zones.',
           'Strengthen coordination with the Barangay, PNP, BFP, and Calamba CDRRMO.',
@@ -742,11 +780,12 @@
         ]
       },
       4: {
-        badge: 'Priority 4 • Member Empowerment',
+        badge: 'Priority 4 • Member & Senior Empowerment',
         color: 'bg-brandNavy text-white',
-        title: 'Homeowner Participation & Open Communication',
-        intro: 'Homeowners are stakeholders—not just recipients of services. Listening is just as important as leading.',
+        title: 'Homeowner Participation, Senior Engagement & Open Communication',
+        intro: 'Homeowners—including our valued seniors—are active stakeholders. Listening and empowering every generation makes our village stronger.',
         points: [
+          'Launch active and productive senior citizen programs that keep our seniors engaged, healthy, and contributing meaningfully through community activities, mentorship, and wellness initiatives.',
           'Conduct regular homeowners’ consultations, general assemblies, and committee meetings.',
           'Launch a dedicated Homeowner Mobile App for announcements, billing transparency, and concern tracking.',
           'Establish new HOA committees and reactivate existing committees to make them fully functional.',
@@ -755,13 +794,14 @@
         ]
       },
       5: {
-        badge: 'Priority 5 • Sustainability & Growth',
+        badge: 'Priority 5 • Sustainability & Livelihood',
         color: 'bg-brandGreen text-white',
-        title: 'Sustainable Community Development & Water Management',
-        intro: 'Protecting vital utilities while creating a greener, more productive subdivision for every family.',
+        title: 'Sustainable Community Development, Vendors & Water Management',
+        intro: 'Protecting vital utilities and orderly livelihoods while creating a greener, more productive subdivision for every family.',
         points: [
           'Protect our 24-hour deep-well water supply through regular lab water testing and preventive pump maintenance.',
           'Establish a dedicated Water System Committee with transparent water collections and expense reporting.',
+          'Manage both local and incoming vendors through clear gate guidelines and a designated, orderly vending zone—protecting livelihoods without causing road congestion or informal-settlement clutter.',
           'Explore solar-powered streetlights as a cost-saving, energy-efficient lighting solution.',
           'Lead Clean & Green initiatives: clean-up drives, waste segregation, tree planting, and Adopt-a-Space.',
           'Launch Community Gardening & Livelihood: Adopt-a-Vacant-Lot (with written owner consent), composting, weekend vegetable market, and skills training.'
@@ -788,15 +828,15 @@
       },
       {
         id: '02',
-        priorities: ['2'],
-        priorityLabel: 'Targets Priority 2',
-        title: 'Preventive Upkeep, Parking & Common Areas',
-        summary: 'Salaried maintenance crew for preventive care, clear street parking guidelines, and common-area parking generating transparent HOA revenue.',
+        priorities: ['2', '3', '5'],
+        priorityLabel: 'Targets Priorities 2, 3 & 5',
+        title: 'Covered Tricycle Terminal, Gate Restoration, Vendor Rules & Upkeep',
+        summary: 'Rain-protected tricycle terminal off the main road, restored incoming/outgoing/pedestrian gate lanes, clear rules for incoming & local vendors, and salaried maintenance crew.',
         steps: [
-          'Hire regular salaried maintenance personnel for scheduled tree/grass cutting, drainage clearing, and preventive infrastructure upkeep.',
-          'Enforce fair parking guidelines and remove street hindrances, abandoned debris, and inoperable old vehicles to keep emergency lanes clear.',
-          'Designate available village common areas as organized parking spaces to generate sustainable HOA upkeep revenue.',
-          'Post all parking revenue and maintenance expense reports transparently in the Homeowner Mobile App.'
+          'Construct a dedicated, covered tricycle terminal with proper rain protection so commuters stay dry and tricycles do not obstruct the main road.',
+          'Rehabilitate the main gate to restore its intended utilization with clear incoming, outgoing, and pedestrian lanes.',
+          'Set clear entry and placement rules for incoming and existing vendors in a designated, organized vending zone—preserving livelihoods while preventing gate/road obstructions and informal clutter.',
+          'Hire regular salaried maintenance personnel for scheduled upkeep and designate organized common-area parking generating transparent HOA revenue.'
         ]
       },
       {
@@ -854,12 +894,12 @@
         id: '07',
         priorities: ['4', '1'],
         priorityLabel: 'Targets Priorities 1 & 4',
-        title: 'Dedicated Homeowner Mobile App & Active Committees',
-        summary: 'Mobile app for announcements, dues/water transparency, concern tracking, and visitor passes—paired with functional committees and regular meetings.',
+        title: 'Homeowner Mobile App, Active Senior Programs & Committees',
+        summary: 'Mobile app for announcements, dues/water transparency, concern tracking, and visitor passes—paired with productive senior programs and functional committees.',
         steps: [
           'Roll out a dedicated Homeowner Mobile App for instant announcements, meeting notices, and emergency alerts.',
           'Provide transparent digital access to HOA dues, water bills, and monthly financial reports.',
-          'Include a concern/complaint ticket tracker and digital visitor gate pass pre-registration.',
+          'Launch structured senior citizen engagement programs—wellness sessions, community mentorship, and productive livelihood/hobby activities.',
           'Establish new committees, reactivate existing ones, and hold regular homeowner and committee meetings.'
         ]
       },
@@ -889,19 +929,17 @@
       if (!p) return;
 
       priorityPanel.innerHTML = `
-        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-6">
-          <div>
-            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${p.color} mb-3">
-              ${p.badge}
-            </span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-brandNavy">${p.title}</h3>
-            <p class="text-base sm:text-lg text-slate-700 mt-2 max-w-3xl">${p.intro}</p>
-          </div>
+        <div class="mb-5 sm:mb-6">
+          <span class="inline-block px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider ${p.color} mb-2.5 sm:mb-3">
+            ${p.badge}
+          </span>
+          <h3 class="text-xl sm:text-3xl font-extrabold text-brandNavy leading-snug">${p.title}</h3>
+          <p class="text-sm sm:text-lg text-slate-700 mt-2 max-w-3xl leading-relaxed">${p.intro}</p>
         </div>
-        <div class="grid md:grid-cols-2 gap-4">
+        <div class="grid md:grid-cols-2 gap-3 sm:gap-4">
           ${p.points.map(pt => `
-            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 flex items-start gap-3.5">
-              <span class="mt-1 w-5 h-5 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center shrink-0 font-extrabold text-xs">✓</span>
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 flex items-start gap-3">
+              <span class="mt-0.5 w-5 h-5 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center shrink-0 font-extrabold text-xs">✓</span>
               <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${pt}</p>
             </div>
           `).join('')}
@@ -911,8 +949,8 @@
       priorityTabs.forEach(btn => {
         const isActive = btn.dataset.priorityTab === String(num);
         btn.className = isActive
-          ? 'priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-brandNavy text-white shadow-md'
-          : 'priority-tab-btn px-4 py-3 rounded-xl font-extrabold text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+          ? 'priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-brandNavy text-white shadow-md'
+          : 'priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
     }
 
@@ -935,16 +973,16 @@
         : projectsData.filter(p => p.priorities.includes(filter));
 
       projectsGrid.innerHTML = filtered.map(p => `
-        <article data-project-id="${p.id}" class="project-card bg-white rounded-2xl p-6 border border-slate-200 hover:border-brandNavy hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between group">
+        <article data-project-id="${p.id}" class="project-card bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 hover:border-brandNavy hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between group active:scale-[0.99]">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="text-2xl font-extrabold text-brandRed">${p.id}</span>
-              <span class="px-2.5 py-1 rounded-lg bg-brandGreen/10 text-brandGreen text-xs font-extrabold">${p.priorityLabel}</span>
+            <div class="flex items-center justify-between gap-2 mb-3 sm:mb-4">
+              <span class="text-xl sm:text-2xl font-extrabold text-brandRed">${p.id}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-brandGreen/10 text-brandGreen text-[11px] sm:text-xs font-extrabold">${p.priorityLabel}</span>
             </div>
-            <h3 class="text-lg font-extrabold text-brandNavy group-hover:text-brandRed transition-colors mb-2.5">${p.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed mb-5">${p.summary}</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-brandNavy group-hover:text-brandRed transition-colors mb-2">${p.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4 sm:mb-5">${p.summary}</p>
           </div>
-          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-brandNavy">
+          <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-extrabold text-brandNavy">
             <span>View Execution Plan</span>
             <span class="group-hover:translate-x-1 transition-transform">→</span>
           </div>
@@ -972,11 +1010,13 @@
 
       projectModal.classList.remove('hidden');
       projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
 
     function closeProjectModal() {
       projectModal.classList.add('hidden');
       projectModal.classList.remove('flex');
+      if (!isPresentationMode) document.body.style.overflow = '';
     }
 
     closeModalBtn.addEventListener('click', closeProjectModal);
@@ -990,8 +1030,8 @@
         filterBtns.forEach(b => {
           const active = b.dataset.projectFilter === filter;
           b.className = active
-            ? 'project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-brandNavy text-white cursor-pointer'
-            : 'project-filter-btn px-4 py-2 rounded-xl text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer';
+            ? 'project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-brandNavy text-white cursor-pointer'
+            : 'project-filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer';
         });
         renderProjects(filter);
       });
@@ -1003,18 +1043,48 @@
     // -------------------------------------------------------------------------
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuIconOpen.classList.toggle('hidden', open);
+      menuIconClose.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
     mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+      setMobileMenu(mobileMenu.classList.contains('hidden'));
     });
+
     document.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      link.addEventListener('click', () => setMobileMenu(false));
     });
 
     // -------------------------------------------------------------------------
-    // 6. PRESENTATION MODE (SLIDE-BY-SLIDE + KEYBOARD + TOUCH SWIPE)
+    // 6. COPY DIRECT LINK BUTTON
+    // -------------------------------------------------------------------------
+    const copyUrlBtn = document.getElementById('copyUrlBtn');
+    if (copyUrlBtn) {
+      copyUrlBtn.addEventListener('click', async () => {
+        const url = 'https://community.bagongcarmel2027.workers.dev/';
+        try {
+          await navigator.clipboard.writeText(url);
+          copyUrlBtn.textContent = 'Copied!';
+          setTimeout(() => { copyUrlBtn.textContent = 'Copy Link'; }, 2000);
+        } catch {
+          copyUrlBtn.textContent = 'Copied!';
+          setTimeout(() => { copyUrlBtn.textContent = 'Copy Link'; }, 2000);
+        }
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. PRESENTATION MODE (SLIDE-BY-SLIDE + KEYBOARD + TOUCH SWIPE)
     // -------------------------------------------------------------------------
     const togglePresBtn = document.getElementById('togglePresentationBtn');
-    const presBtnLabel = document.getElementById('presBtnLabel');
+    const presBtnLabelDesktop = document.getElementById('presBtnLabelDesktop');
+    const presBtnLabelMobile = document.getElementById('presBtnLabelMobile');
     const presBar = document.getElementById('presentationBar');
     const prevSlideBtn = document.getElementById('prevSlideBtn');
     const nextSlideBtn = document.getElementById('nextSlideBtn');
@@ -1041,14 +1111,17 @@
 
     function setPresentationMode(enable) {
       isPresentationMode = enable;
+      setMobileMenu(false);
       document.body.classList.toggle('presentation-active', enable);
       presBar.classList.toggle('hidden', !enable);
-      presBtnLabel.textContent = enable ? 'Exit Slides' : 'Presentation Mode';
+      presBtnLabelDesktop.textContent = enable ? 'Exit Slides' : 'Presentation Mode';
+      presBtnLabelMobile.textContent = enable ? 'Exit' : 'Slides';
       if (enable) {
         currentSlideIdx = 0;
         updateSlideView();
       } else {
         slides.forEach(sec => sec.classList.remove('active-slide'));
+        document.body.style.overflow = '';
       }
     }
 
@@ -1094,18 +1167,21 @@
 
     // Touch swipe support for Presentation Mode on mobile/tablet
     let touchStartX = 0;
+    let touchStartY = 0;
     document.addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
       if (!isPresentationMode) return;
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 60) {
-        if (diff > 0 && currentSlideIdx < slides.length - 1) {
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = Math.abs(touchStartY - e.changedTouches[0].screenY);
+      if (Math.abs(diffX) > 65 && diffY < 50) {
+        if (diffX > 0 && currentSlideIdx < slides.length - 1) {
           currentSlideIdx++;
           updateSlideView();
-        } else if (diff < 0 && currentSlideIdx > 0) {
+        } else if (diffX < 0 && currentSlideIdx > 0) {
           currentSlideIdx--;
           updateSlideView();
         }
