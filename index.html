@@ -37,7 +37,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Hide scrollbars on horizontal mobile tab strips */
+    /* Hide scrollbars on horizontal mobile strips */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -422,7 +422,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SECTION 4: OUR 5 STRATEGIC PRIORITIES (SWIPEABLE MOBILE TABS)         -->
+    <!-- SECTION 4: OUR 5 STRATEGIC PRIORITIES (MOBILE ACCORDION + DESKTOP CAROUSEL) -->
     <!-- ===================================================================== -->
     <section id="priorities" data-slide-title="Our 5 Strategic Priorities" class="slide-section py-12 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -434,33 +434,68 @@
             <span class="h-1 w-8 rounded-full bg-brandRed"></span>
             <span class="h-1 w-5 rounded-full bg-brandGreen"></span>
           </div>
-          <p class="text-base sm:text-lg text-slate-700">
-            Tap a priority below to explore our exact commitments for Carmel Village Phase 2.
+          <p class="text-base sm:text-lg text-slate-700 md:hidden">
+            Tap any priority below to expand our exact commitments for Carmel Village Phase 2.
+          </p>
+          <p class="text-base sm:text-lg text-slate-700 hidden md:block">
+            Click any priority below, swipe, or use the arrows to explore our exact commitments for Carmel Village Phase 2.
           </p>
         </div>
 
-        <!-- Horizontally Scrollable Mobile Tabs / Wrapping Desktop Tabs -->
-        <div class="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-2 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="HOA Strategic Priorities">
-          <button type="button" data-priority-tab="1" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-brandNavy text-white shadow-md">
-            1. Financial Transparency
-          </button>
-          <button type="button" data-priority-tab="2" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            2. Maintenance, Gate &amp; Pets
-          </button>
-          <button type="button" data-priority-tab="3" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            3. Security &amp; Safety
-          </button>
-          <button type="button" data-priority-tab="4" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            4. Participation, Seniors &amp; App
-          </button>
-          <button type="button" data-priority-tab="5" class="priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            5. Water, Vendors &amp; Livelihood
-          </button>
+        <!-- MOBILE UI: Collapsible Accordion (visible on phones only) -->
+        <div id="priorityAccordion" class="md:hidden space-y-3">
+          <!-- Injected by JS -->
         </div>
 
-        <!-- Priority Panel Display -->
-        <div id="priorityPanel" class="bg-brandCanvas rounded-2xl sm:rounded-3xl p-5 sm:p-10 border border-slate-200 shadow-sm">
-          <!-- Populated dynamically by JS -->
+        <!-- DESKTOP / TABLET UI: 5-Point Agenda + Carousel -->
+        <div class="hidden md:block">
+          <div class="mb-8">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Our 5-Point Agenda</p>
+            <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-3" role="tablist" aria-label="Our 5-Point Agenda">
+              <button type="button" data-agenda-index="0" class="priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandNavy text-white border border-brandNavy shadow-md transition-all cursor-pointer" aria-pressed="true">
+                <span class="w-6 h-6 rounded-full bg-brandGold text-brandNavy text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
+                <span class="text-sm font-bold leading-snug">Financial Transparency</span>
+              </button>
+              <button type="button" data-agenda-index="1" class="priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandCanvas text-brandNavy border border-slate-200 hover:border-brandNavy/40 transition-all cursor-pointer" aria-pressed="false">
+                <span class="w-6 h-6 rounded-full bg-brandRed text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
+                <span class="text-sm font-bold leading-snug">Maintenance, Gate &amp; Pets</span>
+              </button>
+              <button type="button" data-agenda-index="2" class="priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandCanvas text-brandNavy border border-slate-200 hover:border-brandNavy/40 transition-all cursor-pointer" aria-pressed="false">
+                <span class="w-6 h-6 rounded-full bg-brandRed text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                <span class="text-sm font-bold leading-snug">Security &amp; Safety</span>
+              </button>
+              <button type="button" data-agenda-index="3" class="priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandCanvas text-brandNavy border border-slate-200 hover:border-brandNavy/40 transition-all cursor-pointer" aria-pressed="false">
+                <span class="w-6 h-6 rounded-full bg-brandNavy text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">4</span>
+                <span class="text-sm font-bold leading-snug">Participation, Seniors &amp; App</span>
+              </button>
+              <button type="button" data-agenda-index="4" class="priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandCanvas text-brandNavy border border-slate-200 hover:border-brandNavy/40 transition-all cursor-pointer" aria-pressed="false">
+                <span class="w-6 h-6 rounded-full bg-brandGreen text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">5</span>
+                <span class="text-sm font-bold leading-snug">Water, Vendors &amp; Livelihood</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carousel Container -->
+          <div class="relative">
+            <button id="priorityPrevBtn" type="button" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center text-brandNavy hover:bg-brandNavy hover:text-white transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Previous priority">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+            </button>
+            <button id="priorityNextBtn" type="button" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-12 h-12 rounded-full bg-white border border-slate-200 shadow-lg flex items-center justify-center text-brandNavy hover:bg-brandNavy hover:text-white transition-all cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed" aria-label="Next priority">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+
+            <div id="priorityCarousel" class="overflow-hidden rounded-3xl border border-slate-200 shadow-sm touch-pan-y">
+              <div id="priorityTrack" class="flex transition-transform duration-500 ease-out" style="transform: translateX(0%)">
+                <!-- Slides injected by JS -->
+              </div>
+            </div>
+
+            <div id="priorityDots" class="flex items-center justify-center gap-2 mt-6"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -634,7 +669,7 @@
           <h2 class="text-2xl sm:text-4xl font-extrabold text-brandNavy mb-1.5 sm:mb-2">Honest Leadership. Meaningful Action.</h2>
           <p class="text-sm sm:text-base font-bold text-slate-600 mb-6 sm:mb-8">Tapat na Pamamahala, May Pananagutang Serbisyo.</p>
 
-        <!-- Candidate Photos (Joan2.png, Rio2.png, Jan2.png) -->
+          <!-- Candidate Photos (Joan2.png, Rio2.png, Jan2.png) -->
           <div class="grid sm:grid-cols-3 gap-4 sm:gap-6 pt-5 sm:pt-6 border-t border-slate-200">
             <div class="p-4 rounded-2xl bg-brandCanvas border border-slate-200">
               <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-3 flex items-center justify-center">
@@ -658,7 +693,7 @@
               <p class="text-xs sm:text-sm font-bold text-brandRed mt-1">Fraud Analyst / Criminologist</p>
             </div>
           </div>
-</div>
+        </div>
 
         <div class="space-y-1.5 sm:space-y-2">
           <p class="text-xs sm:text-base font-extrabold tracking-widest uppercase text-brandGold">
@@ -694,7 +729,7 @@
   <div id="presentationBar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-slate-950/95 backdrop-blur-md text-white border-t border-white/15 px-3 sm:px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
       <button id="prevSlideBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-white/10 hover:bg-white/20 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
-        ← <span class="hidden xs:inline sm:inline">Prev</span>
+        ← <span class="hidden sm:inline">Prev</span>
       </button>
       <div class="text-center min-w-0">
         <p id="slideCounter" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-brandGold">Slide 1 of 7</p>
@@ -702,7 +737,7 @@
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button id="nextSlideBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 min-h-[42px] rounded-xl bg-brandRed hover:bg-red-700 font-bold text-xs sm:text-sm transition-colors cursor-pointer">
-          <span class="hidden xs:inline sm:inline">Next</span> →
+          <span class="hidden sm:inline">Next</span> →
         </button>
         <button id="exitPresentationBtn" type="button" class="px-3 py-2.5 min-h-[42px] rounded-xl bg-white/10 hover:bg-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider cursor-pointer">
           Exit
@@ -711,7 +746,7 @@
     </div>
   </div>
 
-  <!-- JavaScript: Interactive Priorities, Filterable Projects, Modal & Presentation Mode -->
+  <!-- JavaScript: Mobile Accordion, Desktop Carousel, Filterable Projects, Modal & Presentation Mode -->
   <script>
     // -------------------------------------------------------------------------
     // 1. DATA: 5 STRATEGIC PRIORITIES
@@ -720,6 +755,7 @@
       1: {
         badge: 'Priority 1 • Financial Integrity',
         color: 'bg-brandNavy text-white',
+        dotColor: 'bg-brandNavy text-white',
         title: 'Financial Transparency & Responsible Collection',
         intro: 'Every homeowner deserves to clearly understand how HOA funds are collected, allocated, and spent.',
         points: [
@@ -734,6 +770,7 @@
       2: {
         badge: 'Priority 2 • Village Order & Care',
         color: 'bg-brandRed text-white',
+        dotColor: 'bg-brandRed text-white',
         title: 'Village Maintenance, Gate Order & Animal Welfare',
         intro: 'Building a cleaner, safer, and more organized subdivision through proactive upkeep, orderly traffic flow, and fair community guidelines.',
         points: [
@@ -749,6 +786,7 @@
       3: {
         badge: 'Priority 3 • Protection & Readiness',
         color: 'bg-brandRed text-white',
+        dotColor: 'bg-brandRed text-white',
         title: 'Security, Safety & Asset Protection',
         intro: 'Protecting our families, homes, and HOA-owned infrastructure through stronger security and disaster readiness.',
         points: [
@@ -763,6 +801,7 @@
       4: {
         badge: 'Priority 4 • Member & Senior Empowerment',
         color: 'bg-brandNavy text-white',
+        dotColor: 'bg-brandNavy text-white',
         title: 'Homeowner Participation, Senior Engagement & Open Communication',
         intro: 'Homeowners—including our valued seniors—are active stakeholders. Listening and empowering every generation makes our village stronger.',
         points: [
@@ -777,6 +816,7 @@
       5: {
         badge: 'Priority 5 • Sustainability & Livelihood',
         color: 'bg-brandGreen text-white',
+        dotColor: 'bg-brandGreen text-white',
         title: 'Water, Vendors & Livelihood',
         intro: 'Protecting vital utilities and orderly livelihoods while creating a greener, more productive subdivision for every family.',
         points: [
@@ -871,42 +911,35 @@
           'Apply for comprehensive HOA insurance covering common facilities, natural calamities, and public liability.'
         ]
       },
-      
-
-
-
-{
-  id: '07',
-  priorities: ['4', '1'],
-  priorityLabel: 'Targets Priorities 1 & 4',
-  title: 'Homeowner App, Seniors & Committees',
-  summary: 'Launch a dedicated homeowner mobile app for communication, billing transparency, visitor management, security, and community services—paired with productive senior programs and active homeowner committees.',
-  steps: [
-    `<strong>Roll out a dedicated Homeowner Mobile App</strong> that serves as a centralized digital platform for HOA communication, services, security, and transparency.
-<p style="margin-top: 8px; margin-bottom: 5px;"><strong>Key App Capabilities:</strong></p>
-
-<ul style="padding-left: 20px; margin-top: 0;">
-      <li style="margin-bottom: 5px;"><strong>Announcements & Notifications:</strong> Instant community announcements, meeting notices, reminders, emergency alerts, and important updates.</li>
-      <li style="margin-bottom: 5px;"><strong>Visitor Pass Registration:</strong> Advance visitor registration, digital QR passes, guest approvals, and visitor entry/exit history.</li>
-      <li style="margin-bottom: 5px;"><strong>Third-Party ID Verification:</strong> Outside vendor and visitor identity verification, ID scanning, photo capture, vendor registration, and gate access validation.</li>
-      <li style="margin-bottom: 5px;"><strong>HOA Dues & Water Bills:</strong> Outstanding balances, billing statements, payment history, transaction records, and payment reminders.</li>
-      <li style="margin-bottom: 5px;"><strong>Financial Transparency:</strong> Monthly and annual financial reports, income and expense statements, approved budgets, collection reports, project expenditures, reserve fund summaries, and audit reports.</li>
-      <li style="margin-bottom: 5px;"><strong>Grievances & Complaints:</strong> Submit complaints, attach photos, generate tracking tickets, monitor status, and receive resolution updates.</li>
-      <li style="margin-bottom: 5px;"><strong>Maintenance Requests:</strong> Report repairs, damaged facilities, streetlights, water leaks, drainage problems, and other community concerns.</li>
-      <li style="margin-bottom: 5px;"><strong>Community Calendar & Meetings:</strong> Meeting schedules, agendas, minutes, resolutions, community activities, and event announcements.</li>
-      <li style="margin-bottom: 5px;"><strong>Amenity Reservations:</strong> Reserve clubhouse facilities, function rooms, recreational areas, and other HOA-managed amenities.</li>
-      <li style="margin-bottom: 5px;"><strong>HOA Documents & Policies:</strong> Access bylaws, deed restrictions, community rules, approved resolutions, forms, and official documents.</li>
-      <li style="margin-bottom: 5px;"><strong>Homeowner Participation:</strong> Community surveys, polls, feedback, suggestions, and authorized voting or election activities.</li>
-      <li style="margin-bottom: 5px;"><strong>Project Monitoring Dashboard:</strong> View ongoing and completed HOA projects, descriptions, approved budgets, allocated funds, actual expenditures, timelines, milestones, progress updates, completion status, contractor information, and progress photos.</li>
-      <li style="margin-bottom: 5px;"><strong>Administrative Dashboard:</strong> Management tools for homeowner accounts, visitor access, billing, financial reports, grievances, maintenance requests, announcements, and community records.</li>
-    </ul>`,
-
-    'Launch structured senior citizen engagement programs—wellness sessions, community mentorship, educational workshops, and productive livelihood and hobby activities.',
-
-    'Establish new committees, reactivate existing ones, encourage homeowner participation, and hold regular homeowner and committee meetings to promote inclusion, accountability, and shared community responsibility.'
-  ]
-},
- {
+      {
+        id: '07',
+        priorities: ['4', '1'],
+        priorityLabel: 'Targets Priorities 1 & 4',
+        title: 'Homeowner App, Seniors & Committees',
+        summary: 'Launch a dedicated homeowner mobile app for communication, billing transparency, visitor management, security, and community services—paired with productive senior programs and active homeowner committees.',
+        steps: [
+          `<strong>Roll out a dedicated Homeowner Mobile App</strong> that serves as a centralized digital platform for HOA communication, services, security, and transparency.
+          <p class="mt-2.5 mb-1.5 font-extrabold text-brandNavy">Key App Capabilities:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-slate-700">
+            <li><strong>Announcements &amp; Notifications:</strong> Instant community announcements, meeting notices, reminders, emergency alerts, and important updates.</li>
+            <li><strong>Visitor Pass Registration:</strong> Advance visitor registration, digital QR passes, guest approvals, and visitor entry/exit history.</li>
+            <li><strong>Third-Party ID Verification:</strong> Outside vendor and visitor identity verification, ID scanning, photo capture, vendor registration, and gate access validation.</li>
+            <li><strong>HOA Dues &amp; Water Bills:</strong> Outstanding balances, billing statements, payment history, transaction records, and payment reminders.</li>
+            <li><strong>Financial Transparency:</strong> Monthly and annual financial reports, income and expense statements, approved budgets, collection reports, project expenditures, reserve fund summaries, and audit reports.</li>
+            <li><strong>Grievances &amp; Complaints:</strong> Submit complaints, attach photos, generate tracking tickets, monitor status, and receive resolution updates.</li>
+            <li><strong>Maintenance Requests:</strong> Report repairs, damaged facilities, streetlights, water leaks, drainage problems, and other community concerns.</li>
+            <li><strong>Community Calendar &amp; Meetings:</strong> Meeting schedules, agendas, minutes, resolutions, community activities, and event announcements.</li>
+            <li><strong>Amenity Reservations:</strong> Reserve clubhouse facilities, function rooms, recreational areas, and other HOA-managed amenities.</li>
+            <li><strong>HOA Documents &amp; Policies:</strong> Access bylaws, deed restrictions, community rules, approved resolutions, forms, and official documents.</li>
+            <li><strong>Homeowner Participation:</strong> Community surveys, polls, feedback, suggestions, and authorized voting or election activities.</li>
+            <li><strong>Project Monitoring Dashboard:</strong> View ongoing and completed HOA projects, descriptions, approved budgets, allocated funds, actual expenditures, timelines, milestones, progress updates, completion status, contractor information, and progress photos.</li>
+            <li><strong>Administrative Dashboard:</strong> Management tools for homeowner accounts, visitor access, billing, financial reports, grievances, maintenance requests, announcements, and community records.</li>
+          </ul>`,
+          'Launch structured senior citizen engagement programs—wellness sessions, community mentorship, educational workshops, and productive livelihood and hobby activities.',
+          'Establish new committees, reactivate existing ones, encourage homeowner participation, and hold regular homeowner and committee meetings to promote inclusion, accountability, and shared community responsibility.'
+        ]
+      },
+      {
         id: '08',
         priorities: ['5', '2'],
         priorityLabel: 'Targets Priorities 2 & 5',
@@ -922,45 +955,281 @@
     ];
 
     // -------------------------------------------------------------------------
-    // 3. RENDER PRIORITY PANEL
+    // 3. RENDER MOBILE ACCORDION + DESKTOP CAROUSEL
     // -------------------------------------------------------------------------
-    const priorityPanel = document.getElementById('priorityPanel');
-    const priorityTabs = document.querySelectorAll('.priority-tab-btn');
+    const priorityAccordion = document.getElementById('priorityAccordion');
+    const priorityTrack = document.getElementById('priorityTrack');
+    const priorityDots = document.getElementById('priorityDots');
+    const priorityPrevBtn = document.getElementById('priorityPrevBtn');
+    const priorityNextBtn = document.getElementById('priorityNextBtn');
+    const priorityCarousel = document.getElementById('priorityCarousel');
+    const agendaButtons = document.querySelectorAll('.priority-agenda-btn');
 
-    function renderPriority(num) {
-      const p = prioritiesData[num];
-      if (!p) return;
+    const priorityShortTitles = {
+      1: 'Financial Transparency',
+      2: 'Maintenance, Gate & Pets',
+      3: 'Security & Safety',
+      4: 'Participation, Seniors & App',
+      5: 'Water, Vendors & Livelihood'
+    };
 
-      priorityPanel.innerHTML = `
-        <div class="mb-5 sm:mb-6">
-          <span class="inline-block px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-extrabold uppercase tracking-wider ${p.color} mb-2.5 sm:mb-3">
-            ${p.badge}
-          </span>
-          <h3 class="text-xl sm:text-3xl font-extrabold text-brandNavy leading-snug">${p.title}</h3>
-          <p class="text-sm sm:text-lg text-slate-700 mt-2 max-w-3xl leading-relaxed">${p.intro}</p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-3 sm:gap-4">
-          ${p.points.map(pt => `
-            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 flex items-start gap-3">
-              <span class="mt-0.5 w-5 h-5 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center shrink-0 font-extrabold text-xs">✓</span>
-              <p class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">${pt}</p>
+    const priorityKeys = Object.keys(prioritiesData);
+    let currentPriorityIdx = 0;
+
+    // --- MOBILE COLLAPSIBLE ACCORDION ---
+    function buildPriorityAccordion() {
+      priorityAccordion.innerHTML = priorityKeys.map((num, i) => {
+        const p = prioritiesData[num];
+        const isOpen = i === 0;
+        return `
+          <div class="accordion-item rounded-2xl border transition-all overflow-hidden ${isOpen ? 'border-brandNavy shadow-md bg-brandCanvas' : 'border-slate-200 bg-white'}">
+            <button type="button" data-acc-index="${i}" aria-expanded="${isOpen}" class="accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer ${isOpen ? 'bg-brandNavy text-white' : 'bg-white text-brandNavy hover:bg-slate-50'}">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="acc-num w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${isOpen ? 'bg-brandGold text-brandNavy' : p.dotColor}">${num}</span>
+                <span class="font-extrabold text-sm leading-snug">${priorityShortTitles[num]}</span>
+              </span>
+              <svg class="acc-chevron w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-brandGold' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+            <div class="accordion-body ${isOpen ? '' : 'hidden'} p-4 bg-brandCanvas border-t border-slate-200">
+              <span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${p.color} mb-2">
+                ${p.badge}
+              </span>
+              <h3 class="text-base font-extrabold text-brandNavy leading-snug">${p.title}</h3>
+              <p class="text-xs text-slate-700 mt-1.5 mb-3.5 leading-relaxed">${p.intro}</p>
+              <div class="space-y-2.5">
+                ${p.points.map(pt => `
+                  <div class="bg-white rounded-xl p-3 border border-slate-200 flex items-start gap-2.5">
+                    <span class="mt-0.5 w-4 h-4 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center shrink-0 font-extrabold text-[10px]">✓</span>
+                    <p class="text-xs font-medium text-slate-800 leading-relaxed">${pt}</p>
+                  </div>
+                `).join('')}
+              </div>
             </div>
-          `).join('')}
-        </div>
-      `;
+          </div>
+        `;
+      }).join('');
 
-      priorityTabs.forEach(btn => {
-        const isActive = btn.dataset.priorityTab === String(num);
-        btn.className = isActive
-          ? 'priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-brandNavy text-white shadow-md'
-          : 'priority-tab-btn shrink-0 px-4 py-2.5 sm:py-3 rounded-xl font-extrabold text-xs sm:text-sm transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      priorityAccordion.querySelectorAll('.accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const clickedIdx = parseInt(btn.dataset.accIndex, 10);
+          const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+
+          priorityAccordion.querySelectorAll('.accordion-item').forEach((item, idx) => {
+            const key = priorityKeys[idx];
+            const trigger = item.querySelector('.accordion-trigger');
+            const body = item.querySelector('.accordion-body');
+            const numBadge = item.querySelector('.acc-num');
+            const chevron = item.querySelector('.acc-chevron');
+            const shouldOpen = idx === clickedIdx && !wasOpen;
+
+            trigger.setAttribute('aria-expanded', String(shouldOpen));
+            body.classList.toggle('hidden', !shouldOpen);
+
+            item.className = shouldOpen
+              ? 'accordion-item rounded-2xl border transition-all overflow-hidden border-brandNavy shadow-md bg-brandCanvas'
+              : 'accordion-item rounded-2xl border transition-all overflow-hidden border-slate-200 bg-white';
+
+            trigger.className = shouldOpen
+              ? 'accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer bg-brandNavy text-white'
+              : 'accordion-trigger w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left cursor-pointer bg-white text-brandNavy hover:bg-slate-50';
+
+            numBadge.className = shouldOpen
+              ? 'acc-num w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 bg-brandGold text-brandNavy'
+              : `acc-num w-7 h-7 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${prioritiesData[key].dotColor}`;
+
+            chevron.className = shouldOpen
+              ? 'acc-chevron w-5 h-5 shrink-0 transition-transform duration-300 rotate-180 text-brandGold'
+              : 'acc-chevron w-5 h-5 shrink-0 transition-transform duration-300 text-slate-400';
+
+            if (shouldOpen) {
+              setTimeout(() => {
+                const headerOffset = 76;
+                const rect = item.getBoundingClientRect();
+                if (rect.top < headerOffset) {
+                  window.scrollTo({ top: rect.top + window.scrollY - headerOffset, behavior: 'smooth' });
+                }
+              }, 50);
+            }
+          });
+        });
       });
     }
 
-    priorityTabs.forEach(btn => {
-      btn.addEventListener('click', () => renderPriority(btn.dataset.priorityTab));
+    // --- DESKTOP CAROUSEL (WITH AUTO-PLAY) ---
+    const AUTOPLAY_INTERVAL = 6000;
+    const AUTOPLAY_RESUME_DELAY = 8000;
+    let autoplayTimer = null;
+    let resumeTimer = null;
+    let isAutoplayPaused = false;
+
+    function buildPrioritySlides() {
+      priorityTrack.innerHTML = priorityKeys.map(num => {
+        const p = prioritiesData[num];
+        return `
+          <div class="w-full shrink-0" data-slide-index="${num}">
+            <div class="bg-brandCanvas rounded-3xl p-8 lg:p-10 h-full">
+              <div class="mb-6">
+                <span class="inline-block px-3 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${p.color} mb-3">
+                  ${p.badge}
+                </span>
+                <h3 class="text-3xl font-extrabold text-brandNavy leading-snug">${p.title}</h3>
+                <p class="text-lg text-slate-700 mt-2 max-w-3xl leading-relaxed">${p.intro}</p>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                ${p.points.map(pt => `
+                  <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-brandGreen/15 text-brandGreen flex items-center justify-center shrink-0 font-extrabold text-xs">✓</span>
+                    <p class="text-base font-medium text-slate-800 leading-relaxed">${pt}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      priorityDots.innerHTML = priorityKeys.map((num, i) => `
+        <button type="button" data-dot-index="${i}" class="priority-dot h-3 rounded-full transition-all cursor-pointer ${i === 0 ? 'w-8 bg-brandNavy' : 'w-3 bg-slate-300 hover:bg-slate-400'}" aria-label="Go to priority ${num}"></button>
+      `).join('');
+
+      priorityDots.querySelectorAll('.priority-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          pauseAutoplayForUser();
+          goToPriority(parseInt(dot.dataset.dotIndex, 10));
+        });
+      });
+
+      agendaButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          pauseAutoplayForUser();
+          goToPriority(parseInt(btn.dataset.agendaIndex, 10));
+        });
+      });
+    }
+
+    function updatePriorityCarousel() {
+      const offset = -currentPriorityIdx * 100;
+      priorityTrack.style.transform = `translateX(${offset}%)`;
+
+      priorityPrevBtn.disabled = currentPriorityIdx === 0;
+      priorityNextBtn.disabled = currentPriorityIdx === priorityKeys.length - 1;
+
+      priorityDots.querySelectorAll('.priority-dot').forEach((dot, i) => {
+        dot.className = i === currentPriorityIdx
+          ? 'priority-dot h-3 w-8 rounded-full transition-all cursor-pointer bg-brandNavy'
+          : 'priority-dot h-3 w-3 rounded-full transition-all cursor-pointer bg-slate-300 hover:bg-slate-400';
+      });
+
+      agendaButtons.forEach((btn, i) => {
+        const key = priorityKeys[i];
+        const badge = btn.querySelector('span:first-child');
+        const isActive = i === currentPriorityIdx;
+        btn.setAttribute('aria-pressed', String(isActive));
+        if (isActive) {
+          btn.className = 'priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandNavy text-white border border-brandNavy shadow-md transition-all cursor-pointer';
+          badge.className = 'w-6 h-6 rounded-full bg-brandGold text-brandNavy text-[11px] font-extrabold flex items-center justify-center shrink-0';
+        } else {
+          btn.className = 'priority-agenda-btn w-full text-left flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-brandCanvas text-brandNavy border border-slate-200 hover:border-brandNavy/40 transition-all cursor-pointer';
+          badge.className = `w-6 h-6 rounded-full ${prioritiesData[key].dotColor} text-[11px] font-extrabold flex items-center justify-center shrink-0`;
+        }
+      });
+    }
+
+    function goToPriority(idx) {
+      if (idx < 0) idx = 0;
+      if (idx > priorityKeys.length - 1) idx = priorityKeys.length - 1;
+      currentPriorityIdx = idx;
+      updatePriorityCarousel();
+    }
+
+    function startAutoplay() {
+      stopAutoplay();
+      if (isAutoplayPaused) return;
+      autoplayTimer = setInterval(() => {
+        const nextIdx = (currentPriorityIdx + 1) % priorityKeys.length;
+        goToPriority(nextIdx);
+      }, AUTOPLAY_INTERVAL);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function pauseAutoplay() {
+      isAutoplayPaused = true;
+      stopAutoplay();
+    }
+
+    function resumeAutoplay() {
+      isAutoplayPaused = false;
+      startAutoplay();
+    }
+
+    function pauseAutoplayForUser() {
+      pauseAutoplay();
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        resumeTimer = null;
+        resumeAutoplay();
+      }, AUTOPLAY_RESUME_DELAY);
+    }
+
+    priorityCarousel.addEventListener('mouseenter', () => pauseAutoplay());
+    priorityCarousel.addEventListener('mouseleave', () => {
+      if (!resumeTimer) resumeAutoplay();
     });
-    renderPriority(1);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopAutoplay();
+      } else if (!isAutoplayPaused) {
+        startAutoplay();
+      }
+    });
+
+    priorityPrevBtn.addEventListener('click', () => {
+      pauseAutoplayForUser();
+      goToPriority(currentPriorityIdx - 1);
+    });
+
+    priorityNextBtn.addEventListener('click', () => {
+      pauseAutoplayForUser();
+      goToPriority(currentPriorityIdx + 1);
+    });
+
+    // Touch swipe for tablet/desktop carousel
+    let priorityTouchStartX = 0;
+    let priorityTouchStartY = 0;
+    priorityCarousel.addEventListener('touchstart', (e) => {
+      priorityTouchStartX = e.changedTouches[0].screenX;
+      priorityTouchStartY = e.changedTouches[0].screenY;
+      pauseAutoplay();
+    }, { passive: true });
+
+    priorityCarousel.addEventListener('touchend', (e) => {
+      const diffX = priorityTouchStartX - e.changedTouches[0].screenX;
+      const diffY = Math.abs(priorityTouchStartY - e.changedTouches[0].screenY);
+      if (Math.abs(diffX) > 50 && diffY < 60) {
+        pauseAutoplayForUser();
+        if (diffX > 0) {
+          goToPriority(currentPriorityIdx + 1);
+        } else {
+          goToPriority(currentPriorityIdx - 1);
+        }
+      } else if (!resumeTimer) {
+        resumeAutoplay();
+      }
+    }, { passive: true });
+
+    buildPriorityAccordion();
+    buildPrioritySlides();
+    updatePriorityCarousel();
+    startAutoplay();
 
     // -------------------------------------------------------------------------
     // 4. RENDER & FILTER 8 ACTION PROJECTS + MODAL
@@ -1007,7 +1276,7 @@
       document.getElementById('modalSteps').innerHTML = proj.steps.map((s, i) => `
         <li class="flex items-start gap-3">
           <span class="w-6 h-6 rounded-full bg-brandNavy text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-          <span>${s}</span>
+          <div class="min-w-0 flex-1 leading-relaxed">${s}</div>
         </li>
       `).join('');
 
@@ -1153,13 +1422,16 @@
     // Touch swipe support for Presentation Mode on mobile/tablet
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchStartedInCarousel = false;
+
     document.addEventListener('touchstart', (e) => {
+      touchStartedInCarousel = Boolean(e.target.closest('#priorityCarousel'));
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
-      if (!isPresentationMode) return;
+      if (!isPresentationMode || touchStartedInCarousel) return;
       const diffX = touchStartX - e.changedTouches[0].screenX;
       const diffY = Math.abs(touchStartY - e.changedTouches[0].screenY);
       if (Math.abs(diffX) > 65 && diffY < 50) {
